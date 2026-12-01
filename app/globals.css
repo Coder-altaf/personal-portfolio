@@ -1,26 +1,540 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ==============================
+   GLOBAL THEME
+================================ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #070710;
+  --foreground: #f8fafc;
+  --primary: #8b5cf6;
+  --secondary: #a78bfa;
+  --accent: #22d3ee;
+  --muted: #94a3b8;
+  --card: #11111e;
+  --border: rgba(255, 255, 255, 0.08);
+
+  --navbar-height: 80px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==============================
+   RESET & BODY
+================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+  color-scheme: dark;
 }
 
 body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+
+  overflow-x: clip;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main,
+section,
+footer {
+  min-width: 0;
+}
+
+/* ==============================
+   LENIS SMOOTH SCROLL
+================================ */
+
+html.smooth-scroll-active {
+  scroll-behavior: auto !important;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* Independent modal and drawer scrolling */
+
+[data-lenis-prevent],
+dialog,
+[role="dialog"] {
+  overscroll-behavior: contain;
+}
+
+/* ==============================
+   RESPONSIVE MEDIA
+================================ */
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==============================
+   TEXT SELECTION
+================================ */
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* ==============================
+   CUSTOM SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    #8b5cf6,
+    #22d3ee
+  );
+
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    #a78bfa,
+    #67e8f9
+  );
+}
+
+/* ==============================
+   SECTION CONTAINER
+================================ */
+
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section-padding {
+  padding-block: 100px;
+}
+
+/* ==============================
+   GRADIENT TEXT
+================================ */
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #c4b5fd 0%,
+    #8b5cf6 50%,
+    #22d3ee 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+}
+
+/* ==============================
+   GLASSMORPHISM
+================================ */
+
+.glass-card {
+  min-width: 0;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid var(--border);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  border-radius: 20px;
+}
+
+.glass-card-hover {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-card-hover:hover {
+    transform: translateY(-6px);
+
+    border-color: rgba(139, 92, 246, 0.5);
+
+    box-shadow:
+      0 10px 40px rgba(139, 92, 246, 0.12);
+  }
+}
+
+/* ==============================
+   BACKGROUND GRID
+================================ */
+
+.grid-background {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+}
+
+/* ==============================
+   GLOW EFFECTS
+================================ */
+
+.purple-glow {
+  box-shadow:
+    0 0 60px rgba(139, 92, 246, 0.25);
+}
+
+.cyan-glow {
+  box-shadow:
+    0 0 60px rgba(34, 211, 238, 0.2);
+}
+
+/* ==============================
+   FLOATING ANIMATION
+================================ */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ==============================
+   ROTATING ANIMATION
+================================ */
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* ==============================
+   PULSE GLOW
+================================ */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ==============================
+   FADE IN ANIMATION
+================================ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+/* ==============================
+   SHIMMER ANIMATION
+================================ */
+
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+/* ==============================
+   FORM ELEMENTS
+================================ */
+
+input,
+textarea,
+select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 1023px) {
+  .section-padding {
+    padding-block: 80px;
+  }
+
+  .glass-card {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+  .section-container {
+    padding-inline: 20px;
+  }
+
+  .section-padding {
+    padding-block: 70px;
+  }
+
+  .grid-background {
+    background-size: 35px 35px;
+  }
+
+  .glass-card {
+    border-radius: 16px;
+  }
+
+  .purple-glow {
+    box-shadow:
+      0 0 30px rgba(139, 92, 246, 0.18);
+  }
+
+  .cyan-glow {
+    box-shadow:
+      0 0 30px rgba(34, 211, 238, 0.15);
+  }
+}
+
+/* ==============================
+   MOBILE NAVBAR HEIGHT
+================================ */
+
+@media (max-width: 639px) {
+  :root {
+    --navbar-height: 64px;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE DEVICES
+================================ */
+
+@media (max-width: 480px) {
+  .section-container {
+    padding-inline: 16px;
+  }
+
+  .section-padding {
+    padding-block: 60px;
+  }
+
+  .grid-background {
+    background-size: 30px 30px;
+  }
+
+  .glass-card {
+    border-radius: 14px;
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .animate-float {
+    animation-duration: 6s;
+  }
+}
+
+/* ==============================
+   EXTRA SMALL MOBILE
+================================ */
+
+@media (max-width: 359px) {
+  .section-container {
+    padding-inline: 12px;
+  }
+
+  .section-padding {
+    padding-block: 50px;
+  }
+}
+
+/* ==============================
+   TOUCH DEVICE OPTIMIZATION
+================================ */
+
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .glass-card-hover:hover {
+    transform: none;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html.smooth-scroll-active {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-float,
+  .animate-rotate-slow,
+  .animate-pulse-glow,
+  .animate-shimmer {
+    animation: none !important;
+  }
+
+  .glass-card-hover:hover {
+    transform: none;
+  }
 }
